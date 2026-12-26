@@ -220,7 +220,7 @@ function App() {
           <div className="ios-container flex items-center justify-between gap-3">
             <div className="treasury-brand" aria-label="ganj">
               <span className="treasury-brand-shield"><ShieldCheck className="size-[18px]" /></span>
-              <span>ganj</span>
+              <span className="zomorod-wordmark">ZOMOROD<small>PASARGUARD VPN PANEL</small></span>
             </div>
             <div className="flex shrink-0 items-center gap-2">
               <LanguageSwitcher />
@@ -232,7 +232,7 @@ function App() {
         <main className="ios-container treasury-page">
           <section className="treasury-titlebar animate-fadeIn">
             <div className="min-w-0">
-              <p className="treasury-kicker"><Sparkles className="size-3.5" /> {isFa ? 'فضای امن شما' : 'Your secure space'}</p>
+              <p className="treasury-kicker"><Sparkles className="size-3.5" /> {isFa ? 'عصر بخیر،' : 'Good evening,'}</p>
               <h1>{isFa ? 'اشتراک من' : t('dashboard.title')}</h1>
               <div className="treasury-identity">
                 <span className={cn('treasury-live-dot', statusStyle.dot)} aria-hidden="true" />
@@ -301,21 +301,22 @@ function App() {
 
           <section className="treasury-metrics animate-fadeIn" aria-label={t('userInfo.usageDetails', 'Usage details')}>
             <div className="treasury-metric">
-              <span>{t('userInfo.totalLimit')}</span>
-              <strong dir="ltr">{effectiveData.data_limit ? formatBytes(effectiveData.data_limit) : t('userInfo.unlimited')}</strong>
+              <strong dir="ltr">{formatBytes(effectiveData.used_traffic || 0)}</strong>
+              <span>{isFa ? 'مصرف‌شده' : 'Used'}</span>
             </div>
             <div className="treasury-filament" aria-hidden="true"><i /></div>
             <div className="treasury-metric">
-              <span>{t('userInfo.usedTraffic')}</span>
-              <strong dir="ltr">{formatBytes(effectiveData.used_traffic || 0)}</strong>
+              <strong dir="ltr">{expiryInfo.time}</strong>
+              <span>{isFa ? 'زمان باقی‌مانده' : 'Left'}</span>
             </div>
             <div className="treasury-filament" aria-hidden="true"><i /></div>
             <div className="treasury-metric is-success">
-              <span>{t('remaining')}</span>
-              <strong dir="ltr">{remainingTraffic}</strong>
+              <strong dir="ltr">{expiryDate}</strong>
+              <span>{isFa ? 'تاریخ انقضا' : 'Expiry Date'}</span>
             </div>
           </section>
 
+          <div className="zomorod-usage-bar" aria-hidden="true"><i style={{ width: `${Math.min(usagePercentage, 100)}%` }} /></div>
           <section className={cn('treasury-reservoir animate-fadeIn', isTrafficEmpty && 'is-empty')} style={liquidStyle} aria-labelledby="reservoir-title">
             <div className="treasury-reservoir-copy">
               <div>
@@ -351,8 +352,10 @@ function App() {
                   </div>
                 ) : (
                   <>
-                    <strong>{Math.round(remainingPercentage)}<small>%</small></strong>
-                    <span>{isFa ? 'باقی مانده' : 'remaining'}</span>
+                    <span className="zomorod-orb-label">{isFa ? 'حجم باقی‌مانده' : 'REMAINING DATA'}</span>
+                    <strong dir="ltr">{remainingTraffic}</strong>
+                    <span dir="ltr">{effectiveData.data_limit ? `of ${formatBytes(effectiveData.data_limit)} total` : 'unlimited'}</span>
+                    <span className="zomorod-orb-pill" dir="ltr">↓ {remainingPercentage.toFixed(1)}% left</span>
                   </>
                 )}
               </div>
@@ -407,6 +410,13 @@ function App() {
             <AppsList />
           </div>
         </main>
+        <nav className="zomorod-bottom-nav" aria-label="Zomorod">
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>⌂<span>Home</span></button>
+          <button type="button" onClick={scrollToConnections}>▦<span>Servers</span></button>
+          <button type="button" className="is-active" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>◆<span>Subscription</span></button>
+          <button type="button" onClick={scrollToConnections}>▤<span>Tickets</span></button>
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>●<span>Profile</span></button>
+        </nav>
       </div>
     </Layout>
   );

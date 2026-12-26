@@ -2279,3 +2279,63 @@
 @media (prefers-reduced-motion: reduce) {
   .treasury-liquid-vessel, .treasury-liquid-vessel::after { animation: none; }
 }
+
+/* Exact design 5 full-page theme */
+.treasury-shell {
+  background:
+    radial-gradient(ellipse 90% 42% at 50% -6%, rgba(16,185,129,0.34), transparent 62%),
+    radial-gradient(ellipse 70% 34% at 88% 58%, rgba(214,174,74,0.13), transparent 60%),
+    radial-gradient(ellipse 80% 40% at 8% 96%, rgba(5,150,105,0.28), transparent 62%),
+    linear-gradient(180deg, #03130d 0%, #041a11 46%, #02100a 100%) !important;
+  color: #ecfdf5;
+  padding-bottom: 104px;
+}
+.treasury-shell .ios-container { max-width: 520px; }
+.zomorod-wordmark { display: flex; flex-direction: column; line-height: 1.05; letter-spacing: 0.34em; font-weight: 650; color: #fff; }
+.zomorod-wordmark small { letter-spacing: 0.24em; font-size: 0.52rem; color: #6ee7b7; margin-top: 3px; }
+.treasury-brand-shield { background: radial-gradient(circle at 35% 30%, #6ee7b7, #047857 68%) !important; color: #022c22 !important; border-radius: 12px !important; box-shadow: 0 0 22px rgba(52,211,153,0.65); }
+.treasury-page { display: flex; flex-direction: column; gap: 14px; }
+.treasury-titlebar { order: 1; }
+.treasury-reservoir { order: 2; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 6px 0 0 !important; }
+.treasury-metrics { order: 3; }
+.zomorod-usage-bar { order: 4; height: 6px; border-radius: 999px; background: rgba(167,243,208,0.16); overflow: hidden; }
+.zomorod-usage-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #34d399, #a3e635, #facc15); box-shadow: 0 0 14px rgba(163,230,53,0.8); transition: width 1s ease; }
+.treasury-hero { display: none !important; }
+.treasury-notice { order: 5; }
+.treasury-detail-strip { order: 6; }
+.treasury-content-stack { order: 7; }
+.treasury-titlebar h1 { color: #fff !important; font-size: clamp(1.7rem, 7vw, 2.3rem) !important; }
+.treasury-kicker { color: #a7f3d0 !important; letter-spacing: 0.02em; }
+.treasury-identity { color: #6ee7b7 !important; }
+.treasury-reservoir-copy { display: none !important; }
+.treasury-liquid-vessel { width: min(88vw, 420px); }
+.zomorod-orb-label { letter-spacing: 0.32em; font-size: 0.72rem !important; color: #a7f3d0; font-weight: 700; }
+.treasury-liquid-readout strong { color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,0.55); }
+.treasury-liquid-readout > span { color: #d1fae5; }
+.zomorod-orb-pill { margin-top: 10px; padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(110,231,183,0.55); background: rgba(6,78,59,0.55); color: #6ee7b7 !important; font-weight: 750; }
+.treasury-metrics { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 10px; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.treasury-metric { border: 1px solid rgba(110,231,183,0.28); border-radius: 18px; padding: 14px 10px; background: linear-gradient(160deg, rgba(6,95,70,0.42), rgba(2,32,24,0.72)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 34px rgba(0,0,0,0.35); text-align: center; }
+.treasury-metric strong { color: #fff !important; font-size: 1.02rem; }
+.treasury-metric span { color: #a7f3d0 !important; font-size: 0.72rem; }
+.treasury-filament { display: none !important; }
+.treasury-shell [data-slot="card"], .treasury-shell .ios-grouped-list, .treasury-shell .ios-accordion-item, .treasury-notice, .treasury-detail-strip {
+  background: linear-gradient(160deg, rgba(6,95,70,0.34), rgba(2,32,24,0.78)) !important;
+  border: 1px solid rgba(110,231,183,0.26) !important;
+  border-radius: 20px !important;
+  color: #ecfdf5 !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.07) !important;
+}
+.treasury-shell h2, .treasury-shell h3 { color: #fff !important; }
+.treasury-shell p, .treasury-shell .text-muted-foreground { color: #a7f3d0 !important; }
+.zomorod-bottom-nav {
+  position: fixed; z-index: 50; left: 50%; transform: translateX(-50%);
+  bottom: max(12px, env(safe-area-inset-bottom)); width: min(94vw, 520px);
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+  padding: 10px 8px; border-radius: 28px;
+  border: 1px solid rgba(110,231,183,0.34);
+  background: linear-gradient(180deg, rgba(6,78,59,0.82), rgba(2,24,18,0.94));
+  backdrop-filter: blur(18px); box-shadow: 0 22px 54px rgba(0,0,0,0.55), 0 0 30px rgba(16,185,129,0.22);
+}
+.zomorod-bottom-nav button { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #a7f3d0; font-size: 1.05rem; background: none; border: 0; cursor: pointer; }
+.zomorod-bottom-nav button span { font-size: 0.62rem; font-weight: 650; }
+.zomorod-bottom-nav button.is-active { color: #34d399; text-shadow: 0 0 16px rgba(52,211,153,0.95); }
