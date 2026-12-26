@@ -18,6 +18,7 @@
     announcementDuration: 60,
     themePrimary: THEME_DEFAULTS.primary,
     themeSecondary: THEME_DEFAULTS.secondary,
+    themeLayout: 'classic',
   };
 
   const state = {
@@ -165,6 +166,7 @@
   };
 
   const applyTheme = (config) => {
+    document.documentElement.classList.toggle('orb', config?.themeLayout === 'orb');
     const primary = normalizeHex(config?.themePrimary, DEFAULTS.themePrimary);
     const secondary = normalizeHex(config?.themeSecondary, DEFAULTS.themeSecondary);
     const primaryChanged = primary !== THEME_DEFAULTS.primary;
@@ -333,6 +335,7 @@
       announcementDuration: Math.max(1, Math.min(1440, Number(header(headers, 'announcement-duration')) || DEFAULTS.announcementDuration)),
       themePrimary: normalizeHex(header(headers, 'theme-primary'), DEFAULTS.themePrimary),
       themeSecondary: normalizeHex(header(headers, 'theme-secondary'), DEFAULTS.themeSecondary),
+      themeLayout: header(headers, 'theme-layout') === 'orb' ? 'orb' : 'classic',
     };
   };
 
