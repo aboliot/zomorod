@@ -8,10 +8,12 @@ PASARGUARD_ROOT="/opt/pasarguard"
 TEMPLATE_FILE="/var/lib/pasarguard/templates/subscription/index.html"
 
 if command -v systemctl >/dev/null 2>&1; then
-  systemctl disable --now zomorod-integrator.path zomorod-integrator.timer >/dev/null 2>&1 || true
+  systemctl disable --now zomorod-integrator.path zomorod-integrator.timer zomorod-panel-update.path >/dev/null 2>&1 || true
   rm -f /etc/systemd/system/zomorod-integrator.service \
         /etc/systemd/system/zomorod-integrator.path \
-        /etc/systemd/system/zomorod-integrator.timer
+        /etc/systemd/system/zomorod-integrator.timer \
+        /etc/systemd/system/zomorod-panel-update.service \
+        /etc/systemd/system/zomorod-panel-update.path
   systemctl daemon-reload
 fi
 
@@ -45,4 +47,5 @@ PY
 fi
 
 rm -rf "${ZOMOROD_ROOT}"
+rm -f /usr/local/bin/zomorod
 echo "Zomorod plugin integration removed. PasarGuard subscription settings were intentionally kept in its own database."

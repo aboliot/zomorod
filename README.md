@@ -244,6 +244,12 @@ zomorod version
 zomorod status
 ```
 
+برای حذف کامل زمرد (تنظیمات PasarGuard دست‌نخورده می‌ماند):
+
+```bash
+sudo zomorod uninstall
+```
+
 اگر CLI هنوز روی یک نصب قدیمی وجود ندارد، یک بار Installer بخش «نصب» را اجرا کنید تا `/usr/local/bin/zomorod` ساخته شود.
 
 ---

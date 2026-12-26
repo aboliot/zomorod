@@ -40,6 +40,7 @@ Usage:
   zomorod update          Update to the latest immutable main snapshot
   zomorod restart         Safely restart PasarGuard and re-apply Zomorod
   zomorod install         Install/repair Zomorod from latest main
+  zomorod uninstall       Remove Zomorod (asks for confirmation; --yes to skip)
   zomorod version         Show installed Zomorod version
   zomorod help            Show this help
 EOF
@@ -126,6 +127,35 @@ run_latest_installer() {
   ok "Zomorod ${mode} finished at ${sha:0:12}"
 }
 
+cmd_uninstall() {
+  local assume_yes=0
+  case "${1:-}" in
+    -y|--yes) assume_yes=1 ;;
+    '') ;;
+    *) bad "Unknown uninstall option: $1"; return 2 ;;
+  esac
+  command -v curl >/dev/null 2>&1 || { bad "curl is required"; return 1; }
+  if [[ $assume_yes -ne 1 ]]; then
+    warn "This removes Zomorod integration files and the zomorod CLI. PasarGuard settings stay intact."
+    printf '%sType %syes%s to uninstall Zomorod: %s' "$GOLD" "$BOLD" "$RESET" "$RESET"
+    local answer
+    read -r answer || return 1
+    [[ "$answer" == "yes" ]] || { info "Uninstall cancelled"; return 0; }
+  fi
+  local tmp sha
+  tmp="$(mktemp /tmp/zomorod-uninstaller.XXXXXX.sh)"
+  trap 'rm -f "${tmp:-}"' RETURN
+  info "Resolving latest main commit"
+  sha="$(resolve_main_sha)"
+  [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { bad "Could not resolve latest main SHA"; return 1; }
+  curl -fL --show-error --connect-timeout 20 --max-time 120 --retry 3 --retry-delay 2 \
+    "https://raw.githubusercontent.com/${REPO}/${sha}/uninstall.sh" -o "$tmp"
+  grep -q 'ZOMOROD_ROOT="/opt/zomorod"' "$tmp" || { bad "Invalid uninstaller received"; return 1; }
+  info "Removing Zomorod"
+  run_root bash "$tmp"
+  ok "Zomorod uninstalled"
+}
+
 cmd_restart() {
   local pg
   pg="$(command -v pasarguard || true)"
@@ -203,6 +233,7 @@ interactive_menu() {
     printf '  %s3%s  Restart Zomorod / PasarGuard panel\n' "$GOLD" "$RESET"
     printf '  %s4%s  Install / Repair\n' "$GOLD" "$RESET"
     printf '  %s5%s  Version\n' "$GOLD" "$RESET"
+    printf '  %s6%s  Uninstall Zomorod\n' "$GOLD" "$RESET"
     printf '  %s0%s  Exit\n\n' "$MUTED" "$RESET"
     printf '%sSelect › %s' "$EMERALD_BRIGHT" "$RESET"
     read -r choice || return 0
@@ -212,6 +243,7 @@ interactive_menu() {
       3) cmd_restart; pause_menu ;;
       4) run_latest_installer install; pause_menu ;;
       5) cmd_version; pause_menu ;;
+      6) cmd_uninstall; pause_menu ;;
       0|q|Q|exit) return 0 ;;
       *) warn "Invalid selection" ;;
     esac
@@ -221,6 +253,7 @@ interactive_menu() {
 case "${1:-}" in
   update) shift; run_latest_installer update "$@" ;;
   install|repair) shift; run_latest_installer install "$@" ;;
+  uninstall|remove) shift; cmd_uninstall "$@" ;;
   restart) shift; cmd_restart "$@" ;;
   status) shift; cmd_status "$@" ;;
   version) shift; cmd_version "$@" ;;

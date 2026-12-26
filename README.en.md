@@ -253,6 +253,12 @@ systemctl status zomorod-integrator.timer
 ## 🗑️ Uninstall
 
 ```bash
+sudo zomorod uninstall
+```
+
+Or, if the CLI is not available:
+
+```bash
 curl -fsSL https://raw.githubusercontent.com/aboliot/zomorod/main/uninstall.sh | sudo bash
 ```
 
