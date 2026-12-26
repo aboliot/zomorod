@@ -2225,3 +2225,57 @@
   .treasury-hero.is-traffic-empty .treasury-shield,
   .treasury-hero.is-traffic-empty .treasury-orbit { animation: none; }
 }
+
+/* Design 5: living liquid emerald orb */
+.treasury-liquid-vessel {
+  width: min(80vw, 350px);
+  aspect-ratio: 1;
+  min-height: 0;
+  margin-inline: auto;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--liquid-color-bright) 55%, transparent);
+  background:
+    radial-gradient(circle at 32% 22%, rgba(255,255,255,0.28), transparent 34%),
+    radial-gradient(circle at 50% 115%, color-mix(in srgb, var(--liquid-color) 35%, transparent), transparent 60%),
+    color-mix(in srgb, var(--muted) 42%, transparent);
+  box-shadow:
+    inset 0 0 0 6px color-mix(in srgb, var(--card-solid) 26%, transparent),
+    inset -18px -24px 44px color-mix(in srgb, var(--liquid-color) 24%, transparent),
+    inset 14px 18px 34px rgba(255,255,255,0.12),
+    0 24px 60px color-mix(in srgb, var(--liquid-color) 34%, transparent),
+    0 0 0 1px color-mix(in srgb, #d6ae4a 28%, transparent),
+    0 0 44px color-mix(in srgb, #d6ae4a 18%, transparent);
+  animation: zomorod-orb-float 6s ease-in-out infinite;
+}
+.treasury-liquid-vessel::after {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, #d6ae4a 38%, transparent);
+  animation: zomorod-orb-spin 26s linear infinite;
+  pointer-events: none;
+}
+.treasury-liquid-fill {
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--liquid-color-bright) 88%, white), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--liquid-color-bright) 82%, white) 0%, var(--liquid-color) 45%, color-mix(in srgb, var(--liquid-color) 78%, black) 100%);
+  box-shadow: 0 -10px 34px color-mix(in srgb, var(--liquid-color-bright) 55%, transparent);
+}
+.treasury-liquid-wave { height: 34px; top: -17px; opacity: 0.8; }
+.treasury-liquid-wave.is-front { animation-duration: 3.6s; }
+.treasury-liquid-wave.is-back { animation-duration: 5.2s; }
+.treasury-liquid-bubble { animation-duration: 3.8s; box-shadow: inset 0 0 4px rgba(255,255,255,0.8), 0 0 8px color-mix(in srgb, var(--liquid-color-bright) 70%, transparent); }
+.treasury-liquid-readout strong { font-size: clamp(2.4rem, 9vw, 3.6rem); }
+.treasury-liquid-readout span { font-size: 0.8rem; }
+.treasury-liquid-scale { display: none; }
+@keyframes zomorod-orb-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes zomorod-orb-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .treasury-liquid-vessel, .treasury-liquid-vessel::after { animation: none; }
+}
