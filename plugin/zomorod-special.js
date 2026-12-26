@@ -38,6 +38,7 @@
     { id: 'violet', label: 'بنفش لوکس', primary: '#C895FF', secondary: '#44206B' },
     { id: 'copper', label: 'مسی مدرن', primary: '#E49A58', secondary: '#27313A' },
     { id: 'aqua', label: 'فیروزه شب', primary: '#53E0BD', secondary: '#123B46' },
+    { id: 'orb', label: 'گوی مایع زمردی', primary: '#D6AE4A', secondary: '#064C38', layout: 'orb' },
   ];
 
   const defaults = {
@@ -376,6 +377,7 @@
       announcementDuration: Number(profile.announcement_duration) || defaults.announcementDuration,
       themePrimary: normalizeHex(profile.theme_primary, defaults.themePrimary),
       themeSecondary: normalizeHex(profile.theme_secondary, defaults.themeSecondary),
+      themeLayout: profile.theme_layout === 'orb' ? 'orb' : 'classic',
       announce: '',
       announceUrl: '',
       allowBrowserConfig: true,
@@ -692,6 +694,7 @@
   }
 
   let themePickerState = {};
+  let themeLayoutState = 'classic';
 
   function colorPickerMarkup(key, label, note, color) {
     const safe = normalizeHex(color, key === 'primary' ? defaults.themePrimary : defaults.themeSecondary);
@@ -773,6 +776,7 @@
   function bindAppearance(root, cfg) {
     if (!root) return;
     themePickerState = {};
+    themeLayoutState = cfg.themeLayout === 'orb' ? 'orb' : 'classic';
     ['primary', 'secondary'].forEach((key) => {
       const fallback = key === 'primary' ? defaults.themePrimary : defaults.themeSecondary;
       const initial = normalizeHex(key === 'primary' ? cfg.themePrimary : cfg.themeSecondary, fallback);
@@ -835,6 +839,7 @@
         const secondary = rgbToHsv(hexToRgb(preset.secondary));
         themePickerState.primary = { ...primary, hex: preset.primary };
         themePickerState.secondary = { ...secondary, hex: preset.secondary };
+        themeLayoutState = preset.layout === 'orb' ? 'orb' : 'classic';
         paintThemePicker(root, 'primary');
         paintThemePicker(root, 'secondary');
         const status = root.querySelector('#z-appearance-status');
@@ -859,6 +864,7 @@
           themePickerState.secondary = { ...s, hex: THEME_DEFAULTS.secondary };
           paintThemePicker(root, 'primary');
           paintThemePicker(root, 'secondary');
+          themeLayoutState = 'classic';
           return persistAppearance(root, THEME_DEFAULTS.primary, THEME_DEFAULTS.secondary, true);
         }
         const theme = themeFormValues();
@@ -883,7 +889,7 @@
     try {
       const updated = await api('/api/zomorod/appearance', {
         method: 'PUT',
-        body: JSON.stringify({ theme_primary: primary, theme_secondary: secondary }),
+        body: JSON.stringify({ theme_primary: primary, theme_secondary: secondary, theme_layout: themeLayoutState }),
       });
       cachedProfile = updated;
       if (status) { status.className = 'z-appearance-status ok'; status.textContent = reset ? 'رنگ‌های پیش‌فرض بازگردانده شدند ✓' : 'رنگ‌ها ذخیره و روی تمپلیت کاربران اعمال شدند ✓'; }
