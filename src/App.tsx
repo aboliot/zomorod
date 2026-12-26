@@ -232,8 +232,9 @@ function App() {
         <main className="ios-container treasury-page">
           <section className="treasury-titlebar animate-fadeIn">
             <div className="min-w-0">
-              <p className="treasury-kicker"><Sparkles className="size-3.5" /> {isFa ? 'فضای امن شما' : 'Your secure space'}</p>
+              <p className="treasury-kicker"><Sparkles className="size-3.5" /> <span className="zomorod-classic-kicker">{isFa ? 'فضای امن شما' : 'Your secure space'}</span><span className="zomorod-orb-kicker">Good evening,</span></p>
               <h1>{isFa ? 'اشتراک من' : t('dashboard.title')}</h1>
+              <div className="zomorod-orb-pills"><span className="zomorod-active-pill">● {normalizedStatus === 'active' ? 'Active' : normalizedStatus}</span><span className="zomorod-premium-pill">♛ PREMIUM PLAN</span><span className="zomorod-renews">▦ {expiryInfo.time}</span></div>
               <div className="treasury-identity">
                 <span className={cn('treasury-live-dot', statusStyle.dot)} aria-hidden="true" />
                 <span dir="ltr" title={effectiveData.username}>{effectiveData.username}</span>
@@ -301,18 +302,18 @@ function App() {
 
           <section className="treasury-metrics animate-fadeIn" aria-label={t('userInfo.usageDetails', 'Usage details')}>
             <div className="treasury-metric">
-              <span>{t('userInfo.totalLimit')}</span>
-              <strong dir="ltr">{effectiveData.data_limit ? formatBytes(effectiveData.data_limit) : t('userInfo.unlimited')}</strong>
+              <span className="zomorod-classic-metric">{t('userInfo.totalLimit')}</span><span className="zomorod-orb-metric-label">Used</span>
+              <strong className="zomorod-classic-metric" dir="ltr">{effectiveData.data_limit ? formatBytes(effectiveData.data_limit) : t('userInfo.unlimited')}</strong><strong className="zomorod-orb-metric" dir="ltr">{formatBytes(effectiveData.used_traffic || 0)}</strong>
             </div>
             <div className="treasury-filament" aria-hidden="true"><i /></div>
             <div className="treasury-metric">
-              <span>{t('userInfo.usedTraffic')}</span>
-              <strong dir="ltr">{formatBytes(effectiveData.used_traffic || 0)}</strong>
+              <span className="zomorod-classic-metric">{t('userInfo.usedTraffic')}</span><span className="zomorod-orb-metric-label">Left</span>
+              <strong className="zomorod-classic-metric" dir="ltr">{formatBytes(effectiveData.used_traffic || 0)}</strong><strong className="zomorod-orb-metric" dir="ltr">{expiryInfo.time}</strong>
             </div>
             <div className="treasury-filament" aria-hidden="true"><i /></div>
             <div className="treasury-metric is-success">
-              <span>{t('remaining')}</span>
-              <strong dir="ltr">{remainingTraffic}</strong>
+              <span className="zomorod-classic-metric">{t('remaining')}</span><span className="zomorod-orb-metric-label">Expiry Date</span>
+              <strong className="zomorod-classic-metric" dir="ltr">{remainingTraffic}</strong><strong className="zomorod-orb-metric" dir="ltr">{expiryDate}</strong>
             </div>
           </section>
 
