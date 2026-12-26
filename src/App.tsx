@@ -220,7 +220,7 @@ function App() {
           <div className="ios-container flex items-center justify-between gap-3">
             <div className="treasury-brand" aria-label="ganj">
               <span className="treasury-brand-shield"><ShieldCheck className="size-[18px]" /></span>
-              <span className="zomorod-wordmark">ZOMOROD<small>PASARGUARD VPN PANEL</small></span>
+              <span>ganj</span><span className="zomorod-wordmark">ZOMOROD<small>PASARGUARD VPN PANEL</small></span>
             </div>
             <div className="flex shrink-0 items-center gap-2">
               <LanguageSwitcher />
@@ -232,7 +232,7 @@ function App() {
         <main className="ios-container treasury-page">
           <section className="treasury-titlebar animate-fadeIn">
             <div className="min-w-0">
-              <p className="treasury-kicker"><Sparkles className="size-3.5" /> {isFa ? 'عصر بخیر،' : 'Good evening,'}</p>
+              <p className="treasury-kicker"><Sparkles className="size-3.5" /> {isFa ? 'فضای امن شما' : 'Your secure space'}</p>
               <h1>{isFa ? 'اشتراک من' : t('dashboard.title')}</h1>
               <div className="treasury-identity">
                 <span className={cn('treasury-live-dot', statusStyle.dot)} aria-hidden="true" />
@@ -301,18 +301,18 @@ function App() {
 
           <section className="treasury-metrics animate-fadeIn" aria-label={t('userInfo.usageDetails', 'Usage details')}>
             <div className="treasury-metric">
-              <strong dir="ltr">{formatBytes(effectiveData.used_traffic || 0)}</strong>
-              <span>{isFa ? 'مصرف‌شده' : 'Used'}</span>
+              <span>{t('userInfo.totalLimit')}</span>
+              <strong dir="ltr">{effectiveData.data_limit ? formatBytes(effectiveData.data_limit) : t('userInfo.unlimited')}</strong>
             </div>
             <div className="treasury-filament" aria-hidden="true"><i /></div>
             <div className="treasury-metric">
-              <strong dir="ltr">{expiryInfo.time}</strong>
-              <span>{isFa ? 'زمان باقی‌مانده' : 'Left'}</span>
+              <span>{t('userInfo.usedTraffic')}</span>
+              <strong dir="ltr">{formatBytes(effectiveData.used_traffic || 0)}</strong>
             </div>
             <div className="treasury-filament" aria-hidden="true"><i /></div>
             <div className="treasury-metric is-success">
-              <strong dir="ltr">{expiryDate}</strong>
-              <span>{isFa ? 'تاریخ انقضا' : 'Expiry Date'}</span>
+              <span>{t('remaining')}</span>
+              <strong dir="ltr">{remainingTraffic}</strong>
             </div>
           </section>
 
@@ -353,9 +353,11 @@ function App() {
                 ) : (
                   <>
                     <span className="zomorod-orb-label">{isFa ? 'حجم باقی‌مانده' : 'REMAINING DATA'}</span>
-                    <strong dir="ltr">{remainingTraffic}</strong>
-                    <span dir="ltr">{effectiveData.data_limit ? `of ${formatBytes(effectiveData.data_limit)} total` : 'unlimited'}</span>
+                    <strong className="zomorod-orb-amount" dir="ltr">{remainingTraffic}</strong>
+                    <strong className="zomorod-orb-percent">{Math.round(remainingPercentage)}<small>%</small></strong>
+                    <span className="zomorod-orb-total" dir="ltr">{effectiveData.data_limit ? `of ${formatBytes(effectiveData.data_limit)} total` : 'unlimited'}</span>
                     <span className="zomorod-orb-pill" dir="ltr">↓ {remainingPercentage.toFixed(1)}% left</span>
+                    <span className="zomorod-orb-remaining">{isFa ? 'باقی مانده' : 'remaining'}</span>
                   </>
                 )}
               </div>

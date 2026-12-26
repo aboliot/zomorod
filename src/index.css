@@ -65,21 +65,21 @@
 
 :root {
   color-scheme: light;
-  --background: #f2faf6;
+  --background: #f3f5f1;
   --foreground: #17231d;
   --card: rgba(255, 255, 255, 0.92);
   --card-solid: #ffffff;
   --card-foreground: #17231d;
   --popover: rgba(255, 255, 255, 0.94);
   --popover-foreground: #17231d;
-  --primary: #07996b;
-  --primary-soft: rgba(7, 153, 107, 0.12);
+  --primary: #7b5d13;
+  --primary-soft: rgba(151, 111, 22, 0.12);
   --primary-foreground: #ffffff;
-  --secondary: #0b7a57;
+  --secondary: #0c6b4e;
   --secondary-foreground: #ffffff;
-  --muted: #e3f2ea;
+  --muted: #e7ebe5;
   --muted-foreground: #617068;
-  --accent: #e6f5ee;
+  --accent: #e8eee9;
   --accent-foreground: #173d30;
   --destructive: #c9342f;
   --success: #167b52;
@@ -87,32 +87,32 @@
   --info: #276da8;
   --border: rgba(43, 62, 52, 0.14);
   --input: rgba(43, 62, 52, 0.09);
-  --ring: #07996b;
+  --ring: #8e6a16;
   --separator: rgba(43, 62, 52, 0.12);
   --material: rgba(248, 250, 247, 0.78);
   --material-strong: rgba(255, 255, 255, 0.9);
   --shadow: 0 1px 2px rgba(17, 33, 25, 0.04), 0 10px 32px rgba(17, 33, 25, 0.07);
   --shadow-raised: 0 1px 3px rgba(17, 33, 25, 0.06), 0 18px 44px rgba(17, 33, 25, 0.1);
-  --chart-1: #07996b;
+  --chart-1: #9a741a;
   --chart-2: #177a55;
-  --chart-3: #d6ae4a;
+  --chart-3: #c39a3b;
   --chart-4: #4c8c72;
   --chart-5: #6f7d76;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #04120d;
+  --background: #07100d;
   --foreground: #f1f5f1;
-  --card: rgba(9, 38, 28, 0.88);
-  --card-solid: #0a2a1f;
+  --card: rgba(18, 31, 25, 0.88);
+  --card-solid: #121f19;
   --card-foreground: #f1f5f1;
   --popover: rgba(23, 37, 30, 0.94);
   --popover-foreground: #f1f5f1;
   --primary: #d6ae4a;
   --primary-soft: rgba(214, 174, 74, 0.14);
   --primary-foreground: #172015;
-  --secondary: #10b981;
+  --secondary: #208661;
   --secondary-foreground: #ffffff;
   --muted: #1b2922;
   --muted-foreground: #9eaaa3;
@@ -122,7 +122,7 @@
   --success: #54c88f;
   --warning: #e7b85c;
   --info: #70aee2;
-  --border: rgba(214, 174, 74, 0.22);
+  --border: rgba(226, 239, 230, 0.13);
   --input: rgba(226, 239, 230, 0.09);
   --ring: #d6ae4a;
   --separator: rgba(226, 239, 230, 0.11);
@@ -2226,8 +2226,27 @@
   .treasury-hero.is-traffic-empty .treasury-orbit { animation: none; }
 }
 
+/* Orb theme only: hidden in light/dark/system */
+html.orb .zomorod-wordmark, .zomorod-usage-bar, .zomorod-bottom-nav, .zomorod-orb-label, .zomorod-orb-amount, .zomorod-orb-total, .zomorod-orb-pill { display: none !important; }
+html.orb {
+  color-scheme: dark;
+  --background: #04120d; --foreground: #ecfdf5;
+  --card: rgba(9,38,28,0.88); --card-solid: #0a2a1f; --card-foreground: #ecfdf5;
+  --popover: rgba(9,38,28,0.94); --popover-foreground: #ecfdf5;
+  --primary: #10b981; --primary-foreground: #022c22;
+  --muted: #0a2a1f; --muted-foreground: #a7f3d0;
+  --border: rgba(214,174,74,0.22); --ring: #d6ae4a;
+}
+html.orb .zomorod-wordmark { display: flex !important; }
+html.orb .treasury-brand > span:not(.zomorod-wordmark):not(.treasury-brand-shield) { display: none !important; }
+html.orb .zomorod-usage-bar { display: block !important; }
+html.orb .zomorod-bottom-nav { display: grid !important; }
+html.orb .zomorod-orb-label, html.orb .zomorod-orb-total { display: block !important; }
+html.orb .zomorod-orb-amount { display: block !important; }
+html.orb .zomorod-orb-pill { display: inline-block !important; }
+html.orb .zomorod-orb-percent, html.orb .zomorod-orb-remaining { display: none !important; }
 /* Design 5: living liquid emerald orb */
-.treasury-liquid-vessel {
+html.orb .treasury-liquid-vessel {
   width: min(80vw, 350px);
   aspect-ratio: 1;
   min-height: 0;
@@ -2247,7 +2266,7 @@
     0 0 44px color-mix(in srgb, #d6ae4a 18%, transparent);
   animation: zomorod-orb-float 6s ease-in-out infinite;
 }
-.treasury-liquid-vessel::after {
+html.orb .treasury-liquid-vessel::after {
   content: "";
   position: absolute;
   inset: 7%;
@@ -2256,19 +2275,19 @@
   animation: zomorod-orb-spin 26s linear infinite;
   pointer-events: none;
 }
-.treasury-liquid-fill {
+html.orb .treasury-liquid-fill {
   background:
     radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--liquid-color-bright) 88%, white), transparent 55%),
     linear-gradient(180deg, color-mix(in srgb, var(--liquid-color-bright) 82%, white) 0%, var(--liquid-color) 45%, color-mix(in srgb, var(--liquid-color) 78%, black) 100%);
   box-shadow: 0 -10px 34px color-mix(in srgb, var(--liquid-color-bright) 55%, transparent);
 }
-.treasury-liquid-wave { height: 34px; top: -17px; opacity: 0.8; }
-.treasury-liquid-wave.is-front { animation-duration: 3.6s; }
-.treasury-liquid-wave.is-back { animation-duration: 5.2s; }
-.treasury-liquid-bubble { animation-duration: 3.8s; box-shadow: inset 0 0 4px rgba(255,255,255,0.8), 0 0 8px color-mix(in srgb, var(--liquid-color-bright) 70%, transparent); }
-.treasury-liquid-readout strong { font-size: clamp(2.4rem, 9vw, 3.6rem); }
-.treasury-liquid-readout span { font-size: 0.8rem; }
-.treasury-liquid-scale { display: none; }
+html.orb .treasury-liquid-wave { height: 34px; top: -17px; opacity: 0.8; }
+html.orb .treasury-liquid-wave.is-front { animation-duration: 3.6s; }
+html.orb .treasury-liquid-wave.is-back { animation-duration: 5.2s; }
+html.orb .treasury-liquid-bubble { animation-duration: 3.8s; box-shadow: inset 0 0 4px rgba(255,255,255,0.8), 0 0 8px color-mix(in srgb, var(--liquid-color-bright) 70%, transparent); }
+html.orb .treasury-liquid-readout strong { font-size: clamp(2.4rem, 9vw, 3.6rem); }
+html.orb .treasury-liquid-readout span { font-size: 0.8rem; }
+html.orb .treasury-liquid-scale { display: none; }
 @keyframes zomorod-orb-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-7px); }
@@ -2281,7 +2300,7 @@
 }
 
 /* Exact design 5 full-page theme */
-.treasury-shell {
+html.orb .treasury-shell {
   background:
     radial-gradient(ellipse 90% 42% at 50% -6%, rgba(16,185,129,0.34), transparent 62%),
     radial-gradient(ellipse 70% 34% at 88% 58%, rgba(214,174,74,0.13), transparent 60%),
@@ -2290,44 +2309,44 @@
   color: #ecfdf5;
   padding-bottom: 104px;
 }
-.treasury-shell .ios-container { max-width: 520px; }
-.zomorod-wordmark { display: flex; flex-direction: column; line-height: 1.05; letter-spacing: 0.34em; font-weight: 650; color: #fff; }
-.zomorod-wordmark small { letter-spacing: 0.24em; font-size: 0.52rem; color: #6ee7b7; margin-top: 3px; }
-.treasury-brand-shield { background: radial-gradient(circle at 35% 30%, #6ee7b7, #047857 68%) !important; color: #022c22 !important; border-radius: 12px !important; box-shadow: 0 0 22px rgba(52,211,153,0.65); }
-.treasury-page { display: flex; flex-direction: column; gap: 14px; }
-.treasury-titlebar { order: 1; }
-.treasury-reservoir { order: 2; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 6px 0 0 !important; }
-.treasury-metrics { order: 3; }
-.zomorod-usage-bar { order: 4; height: 6px; border-radius: 999px; background: rgba(167,243,208,0.16); overflow: hidden; }
-.zomorod-usage-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #34d399, #a3e635, #facc15); box-shadow: 0 0 14px rgba(163,230,53,0.8); transition: width 1s ease; }
-.treasury-hero { display: none !important; }
-.treasury-notice { order: 5; }
-.treasury-detail-strip { order: 6; }
-.treasury-content-stack { order: 7; }
-.treasury-titlebar h1 { color: #fff !important; font-size: clamp(1.7rem, 7vw, 2.3rem) !important; }
-.treasury-kicker { color: #a7f3d0 !important; letter-spacing: 0.02em; }
-.treasury-identity { color: #6ee7b7 !important; }
-.treasury-reservoir-copy { display: none !important; }
-.treasury-liquid-vessel { width: min(88vw, 420px); }
-.zomorod-orb-label { letter-spacing: 0.32em; font-size: 0.72rem !important; color: #a7f3d0; font-weight: 700; }
-.treasury-liquid-readout strong { color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,0.55); }
-.treasury-liquid-readout > span { color: #d1fae5; }
-.zomorod-orb-pill { margin-top: 10px; padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(110,231,183,0.55); background: rgba(6,78,59,0.55); color: #6ee7b7 !important; font-weight: 750; }
-.treasury-metrics { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 10px; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
-.treasury-metric { border: 1px solid rgba(110,231,183,0.28); border-radius: 18px; padding: 14px 10px; background: linear-gradient(160deg, rgba(6,95,70,0.42), rgba(2,32,24,0.72)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 34px rgba(0,0,0,0.35); text-align: center; }
-.treasury-metric strong { color: #fff !important; font-size: 1.02rem; }
-.treasury-metric span { color: #a7f3d0 !important; font-size: 0.72rem; }
-.treasury-filament { display: none !important; }
-.treasury-shell [data-slot="card"], .treasury-shell .ios-grouped-list, .treasury-shell .ios-accordion-item, .treasury-notice, .treasury-detail-strip {
+html.orb .treasury-shell .ios-container { max-width: 520px; }
+html.orb .zomorod-wordmark { display: flex; flex-direction: column; line-height: 1.05; letter-spacing: 0.34em; font-weight: 650; color: #fff; }
+html.orb .zomorod-wordmark small { letter-spacing: 0.24em; font-size: 0.52rem; color: #6ee7b7; margin-top: 3px; }
+html.orb .treasury-brand-shield { background: radial-gradient(circle at 35% 30%, #6ee7b7, #047857 68%) !important; color: #022c22 !important; border-radius: 12px !important; box-shadow: 0 0 22px rgba(52,211,153,0.65); }
+html.orb .treasury-page { display: flex; flex-direction: column; gap: 14px; }
+html.orb .treasury-titlebar { order: 1; }
+html.orb .treasury-reservoir { order: 2; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 6px 0 0 !important; }
+html.orb .treasury-metrics { order: 3; }
+html.orb .zomorod-usage-bar { order: 4; height: 6px; border-radius: 999px; background: rgba(167,243,208,0.16); overflow: hidden; }
+html.orb .zomorod-usage-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #34d399, #a3e635, #facc15); box-shadow: 0 0 14px rgba(163,230,53,0.8); transition: width 1s ease; }
+html.orb .treasury-hero { display: none !important; }
+html.orb .treasury-notice { order: 5; }
+html.orb .treasury-detail-strip { order: 6; }
+html.orb .treasury-content-stack { order: 7; }
+html.orb .treasury-titlebar h1 { color: #fff !important; font-size: clamp(1.7rem, 7vw, 2.3rem) !important; }
+html.orb .treasury-kicker { color: #a7f3d0 !important; letter-spacing: 0.02em; }
+html.orb .treasury-identity { color: #6ee7b7 !important; }
+html.orb .treasury-reservoir-copy { display: none !important; }
+html.orb .treasury-liquid-vessel { width: min(88vw, 420px); }
+html.orb .zomorod-orb-label { letter-spacing: 0.32em; font-size: 0.72rem !important; color: #a7f3d0; font-weight: 700; }
+html.orb .treasury-liquid-readout strong { color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,0.55); }
+html.orb .treasury-liquid-readout > span { color: #d1fae5; }
+html.orb .zomorod-orb-pill { margin-top: 10px; padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(110,231,183,0.55); background: rgba(6,78,59,0.55); color: #6ee7b7 !important; font-weight: 750; }
+html.orb .treasury-metrics { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 10px; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+html.orb .treasury-metric { border: 1px solid rgba(110,231,183,0.28); border-radius: 18px; padding: 14px 10px; background: linear-gradient(160deg, rgba(6,95,70,0.42), rgba(2,32,24,0.72)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 34px rgba(0,0,0,0.35); text-align: center; }
+html.orb .treasury-metric strong { color: #fff !important; font-size: 1.02rem; }
+html.orb .treasury-metric span { color: #a7f3d0 !important; font-size: 0.72rem; }
+html.orb .treasury-filament { display: none !important; }
+html.orb .treasury-shell [data-slot="card"], html.orb .treasury-shell .ios-grouped-list, html.orb .treasury-shell .ios-accordion-item, html.orb .treasury-notice, html.orb .treasury-detail-strip {
   background: linear-gradient(160deg, rgba(6,95,70,0.34), rgba(2,32,24,0.78)) !important;
   border: 1px solid rgba(110,231,183,0.26) !important;
   border-radius: 20px !important;
   color: #ecfdf5 !important;
   box-shadow: 0 16px 40px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.07) !important;
 }
-.treasury-shell h2, .treasury-shell h3 { color: #fff !important; }
-.treasury-shell p, .treasury-shell .text-muted-foreground { color: #a7f3d0 !important; }
-.zomorod-bottom-nav {
+html.orb .treasury-shell h2, .treasury-shell h3 { color: #fff !important; }
+html.orb .treasury-shell p, .treasury-shell .text-muted-foreground { color: #a7f3d0 !important; }
+html.orb .zomorod-bottom-nav {
   position: fixed; z-index: 50; left: 50%; transform: translateX(-50%);
   bottom: max(12px, env(safe-area-inset-bottom)); width: min(94vw, 520px);
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
@@ -2336,6 +2355,6 @@
   background: linear-gradient(180deg, rgba(6,78,59,0.82), rgba(2,24,18,0.94));
   backdrop-filter: blur(18px); box-shadow: 0 22px 54px rgba(0,0,0,0.55), 0 0 30px rgba(16,185,129,0.22);
 }
-.zomorod-bottom-nav button { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #a7f3d0; font-size: 1.05rem; background: none; border: 0; cursor: pointer; }
-.zomorod-bottom-nav button span { font-size: 0.62rem; font-weight: 650; }
-.zomorod-bottom-nav button.is-active { color: #34d399; text-shadow: 0 0 16px rgba(52,211,153,0.95); }
+html.orb .zomorod-bottom-nav button { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #a7f3d0; font-size: 1.05rem; background: none; border: 0; cursor: pointer; }
+html.orb .zomorod-bottom-nav button span { font-size: 0.62rem; font-weight: 650; }
+html.orb .zomorod-bottom-nav button.is-active { color: #34d399; text-shadow: 0 0 16px rgba(52,211,153,0.95); }

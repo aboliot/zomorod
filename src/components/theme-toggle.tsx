@@ -1,7 +1,7 @@
 import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Gem, Monitor, Moon, Sun } from 'lucide-react';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -33,6 +33,10 @@ export function ThemeToggle() {
         <DropdownMenuItem onClick={() => toggleTheme('dark')} className="transition-colors duration-150 hover:bg-accent">
           <Moon className="mr-2 h-4 w-4 transition-transform duration-200 hover:scale-110" />
           {t('theme.dark', 'Dark')}
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => toggleTheme('orb')} className="transition-colors duration-150 hover:bg-accent">
+          <Gem className="mr-2 h-4 w-4 text-emerald-500 transition-transform duration-200 hover:scale-110" />
+          {t('theme.orb', 'گوی مایع زمردی')}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => toggleTheme('system')} className="transition-colors duration-150 hover:bg-accent">
           <Monitor className="mr-2 h-4 w-4 transition-transform duration-200 hover:scale-110" />

@@ -35,7 +35,7 @@ if (normalizedBorderRadius) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="zomorod-theme">
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem themes={["light", "dark", "orb", "system"]} storageKey="zomorod-theme">
       <App />
       <Toaster />
     </ThemeProvider>
