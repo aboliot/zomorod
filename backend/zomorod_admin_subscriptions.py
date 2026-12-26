@@ -92,6 +92,7 @@ VAR_ANNOUNCEMENT_TIMES = "ZOMOROD_ANNOUNCEMENT_TIMES"
 VAR_ANNOUNCEMENT_DURATION = "ZOMOROD_ANNOUNCEMENT_DURATION"
 VAR_THEME_PRIMARY = "ZOMOROD_THEME_PRIMARY"
 VAR_THEME_SECONDARY = "ZOMOROD_THEME_SECONDARY"
+VAR_THEME_LAYOUT = "ZOMOROD_THEME_LAYOUT"
 ZOMOROD_VARIABLE_KEYS = {
     VAR_STORE_NAME,
     VAR_SUPPORT_ID,
@@ -105,10 +106,11 @@ ZOMOROD_VARIABLE_KEYS = {
     VAR_ANNOUNCEMENT_DURATION,
     VAR_THEME_PRIMARY,
     VAR_THEME_SECONDARY,
+    VAR_THEME_LAYOUT,
 }
 
-ZOMOROD_PROFILE_VARIABLE_KEYS = ZOMOROD_VARIABLE_KEYS - {VAR_THEME_PRIMARY, VAR_THEME_SECONDARY}
-ZOMOROD_THEME_VARIABLE_KEYS = {VAR_THEME_PRIMARY, VAR_THEME_SECONDARY}
+ZOMOROD_PROFILE_VARIABLE_KEYS = ZOMOROD_VARIABLE_KEYS - {VAR_THEME_PRIMARY, VAR_THEME_SECONDARY, VAR_THEME_LAYOUT}
+ZOMOROD_THEME_VARIABLE_KEYS = {VAR_THEME_PRIMARY, VAR_THEME_SECONDARY, VAR_THEME_LAYOUT}
 
 PROFILE_DEFAULTS = {
     "show_configs": True,
@@ -121,6 +123,7 @@ PROFILE_DEFAULTS = {
     "announcement_duration": 60,
     "theme_primary": "#C9992D",
     "theme_secondary": "#064C38",
+    "theme_layout": "classic",
 }
 
 
@@ -150,6 +153,7 @@ class AdminProfileUpdate(BaseModel):
 class AppearanceUpdate(BaseModel):
     theme_primary: str = Field(default=PROFILE_DEFAULTS["theme_primary"], pattern=r"^#[0-9A-Fa-f]{6}$")
     theme_secondary: str = Field(default=PROFILE_DEFAULTS["theme_secondary"], pattern=r"^#[0-9A-Fa-f]{6}$")
+    theme_layout: Literal["classic", "orb"] = "classic"
 
 
 class AdminBrandingUpdate(BaseModel):
@@ -421,6 +425,7 @@ def _profile_from_admin(admin: Admin) -> dict:
         "theme_secondary": _normalize_theme_color(
             variables.get(VAR_THEME_SECONDARY), PROFILE_DEFAULTS["theme_secondary"]
         ),
+        "theme_layout": "orb" if variables.get(VAR_THEME_LAYOUT) == "orb" else "classic",
     }
 
 
@@ -528,13 +533,14 @@ async def _save_appearance(db: AsyncSession, admin: Admin, model: AppearanceUpda
         else:
             key = str(getattr(item, "key", "") or "")
             value = str(getattr(item, "value", "") or "")
-        if key and key.upper() not in {VAR_THEME_PRIMARY, VAR_THEME_SECONDARY}:
+        if key and key.upper() not in {VAR_THEME_PRIMARY, VAR_THEME_SECONDARY, VAR_THEME_LAYOUT}:
             preserved.append({"key": key, "value": value})
 
     preserved.extend(
         [
             {"key": VAR_THEME_PRIMARY, "value": model.theme_primary.upper()},
             {"key": VAR_THEME_SECONDARY, "value": model.theme_secondary.upper()},
+            {"key": VAR_THEME_LAYOUT, "value": model.theme_layout},
         ]
     )
     admin.custom_variables = preserved
@@ -598,6 +604,7 @@ def _theme_headers(admin: Admin) -> dict[str, str]:
     return {
         "x-zomorod-theme-primary": profile["theme_primary"],
         "x-zomorod-theme-secondary": profile["theme_secondary"],
+        "x-zomorod-theme-layout": profile["theme_layout"],
     }
 
 
