@@ -216,7 +216,7 @@ footer_at=html.find('Powered by')
 if footer_at >= 0:
     footer_end=min(len(html),footer_at+420)
     footer_segment=html[footer_at:footer_end]
-    footer_segment=re.sub(r'(children:")ganj(")',r'\1GANJ\2',footer_segment,count=1)
+    footer_segment=re.sub(r'(children:")ganj(")',r'\1raad\2',footer_segment,count=1)
     html=html[:footer_at]+footer_segment+html[footer_end:]
 html=re.sub(r'\s*<style id="zomorod-runtime-boot-style">.*?</style>\s*','\n',html,flags=re.S)
 html=re.sub(r'\s*<script id="zomorod-runtime-boot-script">.*?</script>\s*','\n',html,flags=re.S)

@@ -6,7 +6,7 @@
 
 ## نسخه 4.10.3
 
-این مخزن نسخه **4.10.3** تمپلیت زمرد برای PasarGuard است؛ بر پایهٔ [PEDIHS/zomorod-template](https://github.com/PEDIHS/zomorod-template) در کامیت `1e09f7cf49c34c9a2a0332ab0a99ffce2a0742fc`.
+این مخزن نسخه **4.10.3** تمپلیت زمرد برای PasarGuard است.
 
 ### دستور نصب تک‌خطی
 
