@@ -2358,3 +2358,44 @@ html.orb .zomorod-bottom-nav {
 html.orb .zomorod-bottom-nav button { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #a7f3d0; font-size: 1.05rem; background: none; border: 0; cursor: pointer; }
 html.orb .zomorod-bottom-nav button span { font-size: 0.62rem; font-weight: 650; }
 html.orb .zomorod-bottom-nav button.is-active { color: #34d399; text-shadow: 0 0 16px rgba(52,211,153,0.95); }
+
+/* Orb palette: match concept photo closely */
+.zomorod-orb-kicker { display: none !important; }
+html.orb .zomorod-classic-kicker { display: none !important; }
+html.orb .zomorod-orb-kicker { display: inline !important; }
+html.orb .treasury-brand { display: flex !important; align-items: center; gap: 10px; direction: ltr; }
+html.orb .treasury-brand > span:nth-child(2) { display: none !important; }
+html.orb .zomorod-wordmark { display: flex !important; flex-direction: column; color: #fff !important; font-size: 1rem; }
+html.orb .treasury-kicker { background: none !important; border: 0 !important; padding: 0 !important; color: #a7f3d0 !important; font-size: 0.95rem; }
+html.orb .treasury-titlebar h1 { font-size: 2rem !important; }
+html.orb .treasury-liquid-vessel {
+  width: min(82vw, 360px) !important;
+  background:
+    radial-gradient(circle at 30% 16%, rgba(255,255,255,0.34), transparent 26%),
+    radial-gradient(circle at 72% 88%, rgba(52,211,153,0.34), transparent 46%),
+    linear-gradient(180deg, rgba(6,40,30,0.92), rgba(2,20,15,0.96)) !important;
+  border: 2px solid rgba(214,174,74,0.72) !important;
+  box-shadow: 0 0 0 5px rgba(6,78,59,0.55), 0 0 54px rgba(16,185,129,0.55), 0 30px 70px rgba(0,0,0,0.6), inset 0 0 60px rgba(0,0,0,0.55) !important;
+  overflow: hidden;
+}
+html.orb .treasury-liquid-fill {
+  height: min(var(--liquid-level), 72%) !important;
+  background:
+    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(167,243,208,0.95), transparent 58%),
+    linear-gradient(180deg, #34d399 0%, #059669 34%, #065f46 72%, #022c22 100%) !important;
+  box-shadow: 0 -14px 44px rgba(52,211,153,0.75) !important;
+}
+html.orb .treasury-liquid-wave { opacity: 0.95 !important; filter: brightness(1.5); }
+html.orb .treasury-liquid-readout { z-index: 3; }
+html.orb .zomorod-orb-amount { font-size: clamp(2.6rem, 13vw, 4rem) !important; line-height: 1; }
+html.orb .treasury-shell, html.orb body { background: radial-gradient(ellipse 90% 40% at 50% -4%, rgba(16,185,129,0.4), transparent 60%), linear-gradient(180deg,#03130d,#02100a) !important; }
+.zomorod-orb-pills, .zomorod-orb-metric, .zomorod-orb-metric-label { display: none !important; }
+html.orb .zomorod-classic-metric { display: none !important; }
+html.orb .zomorod-orb-metric, html.orb .zomorod-orb-metric-label { display: block !important; }
+html.orb .zomorod-orb-pills { display: flex !important; gap: 8px; flex-wrap: wrap; margin-top: 10px; direction: ltr; }
+html.orb .zomorod-active-pill { color:#34d399; border:1px solid rgba(52,211,153,.6); border-radius:999px; padding:4px 14px; background:rgba(6,78,59,.5); font-weight:700; box-shadow:0 0 18px rgba(52,211,153,.35); }
+html.orb .zomorod-premium-pill { color:#facc15; border:1px solid rgba(250,204,21,.55); border-radius:999px; padding:4px 14px; background:rgba(66,48,4,.45); font-weight:700; letter-spacing:.06em; }
+html.orb .zomorod-renews { color:#a7f3d0; padding:4px 6px; }
+html.orb .treasury-liquid-fill { height: min(var(--liquid-level), 46%) !important; }
+html.orb .treasury-liquid-readout { top: 16% !important; transform: none !important; }
+html.orb .treasury-metric { direction: ltr; }
