@@ -65,21 +65,21 @@
 
 :root {
   color-scheme: light;
-  --background: #f3f5f1;
+  --background: #f2faf6;
   --foreground: #17231d;
   --card: rgba(255, 255, 255, 0.92);
   --card-solid: #ffffff;
   --card-foreground: #17231d;
   --popover: rgba(255, 255, 255, 0.94);
   --popover-foreground: #17231d;
-  --primary: #7b5d13;
-  --primary-soft: rgba(151, 111, 22, 0.12);
+  --primary: #07996b;
+  --primary-soft: rgba(7, 153, 107, 0.12);
   --primary-foreground: #ffffff;
-  --secondary: #0c6b4e;
+  --secondary: #0b7a57;
   --secondary-foreground: #ffffff;
-  --muted: #e7ebe5;
+  --muted: #e3f2ea;
   --muted-foreground: #617068;
-  --accent: #e8eee9;
+  --accent: #e6f5ee;
   --accent-foreground: #173d30;
   --destructive: #c9342f;
   --success: #167b52;
@@ -87,32 +87,32 @@
   --info: #276da8;
   --border: rgba(43, 62, 52, 0.14);
   --input: rgba(43, 62, 52, 0.09);
-  --ring: #8e6a16;
+  --ring: #07996b;
   --separator: rgba(43, 62, 52, 0.12);
   --material: rgba(248, 250, 247, 0.78);
   --material-strong: rgba(255, 255, 255, 0.9);
   --shadow: 0 1px 2px rgba(17, 33, 25, 0.04), 0 10px 32px rgba(17, 33, 25, 0.07);
   --shadow-raised: 0 1px 3px rgba(17, 33, 25, 0.06), 0 18px 44px rgba(17, 33, 25, 0.1);
-  --chart-1: #9a741a;
+  --chart-1: #07996b;
   --chart-2: #177a55;
-  --chart-3: #c39a3b;
+  --chart-3: #d6ae4a;
   --chart-4: #4c8c72;
   --chart-5: #6f7d76;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #07100d;
+  --background: #04120d;
   --foreground: #f1f5f1;
-  --card: rgba(18, 31, 25, 0.88);
-  --card-solid: #121f19;
+  --card: rgba(9, 38, 28, 0.88);
+  --card-solid: #0a2a1f;
   --card-foreground: #f1f5f1;
   --popover: rgba(23, 37, 30, 0.94);
   --popover-foreground: #f1f5f1;
   --primary: #d6ae4a;
   --primary-soft: rgba(214, 174, 74, 0.14);
   --primary-foreground: #172015;
-  --secondary: #208661;
+  --secondary: #10b981;
   --secondary-foreground: #ffffff;
   --muted: #1b2922;
   --muted-foreground: #9eaaa3;
@@ -122,7 +122,7 @@
   --success: #54c88f;
   --warning: #e7b85c;
   --info: #70aee2;
-  --border: rgba(226, 239, 230, 0.13);
+  --border: rgba(214, 174, 74, 0.22);
   --input: rgba(226, 239, 230, 0.09);
   --ring: #d6ae4a;
   --separator: rgba(226, 239, 230, 0.11);
